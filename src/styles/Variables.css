@@ -1,0 +1,167 @@
+/* ==========================================================
+   recoverEDU design tokens
+   "recover for you"
+
+   Load fonts in your HTML <head>:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&family=Shantell+Sans:wght@700&display=swap" rel="stylesheet">
+   ========================================================== */
+
+:root {
+  /* ---------- Brand colors ---------- */
+  --color-navy: #2E3590;        /* headlines, main buttons, logo plant */
+  --color-midnight: #2B2F57;    /* body text */
+  --color-periwinkle: #C5CAF5;  /* logo circle, soft panels, footer */
+  --color-periwinkle-bright: #5B6BF5; /* icons and accents only, not for small text */
+  --color-pink: #DB7A97;        /* logo leaf, decoration, borders; not for text on cream */
+  --color-rose: #C2456E;        /* accent words, labels, links on light backgrounds */
+  --color-gold: #F2B84B;        /* sun icon only */
+
+  /* ---------- Soft tints (card and tile backgrounds) ---------- */
+  --color-cream: #FBF6EC;       /* page background */
+  --color-white: #FFFFFF;       /* cards */
+  --color-petal: #FBDDE5;       /* pink tint */
+  --color-blush: #F7C9D6;       /* light pink, also accent text on navy */
+  --color-lavender: #E6E6FF;    /* lavender tint */
+  --color-mist: #D6DAFB;        /* between lavender and periwinkle */
+  --color-hill: #AEB4F0;        /* illustration hills, stems on navy */
+  --color-muted: #4B4F6B;       /* captions, bylines, content notes */
+
+  /* ---------- Roles (use these in components) ---------- */
+  --bg-page: var(--color-cream);
+  --bg-card: var(--color-white);
+  --bg-band: var(--color-navy);
+  --bg-footer: var(--color-periwinkle);
+  --text-heading: var(--color-navy);
+  --text-body: var(--color-midnight);
+  --text-muted: var(--color-muted);
+  --text-accent: var(--color-rose);
+  --text-on-dark: var(--color-white);
+  --text-accent-on-dark: var(--color-blush);
+  --link: var(--color-navy);
+  --focus-ring: var(--color-periwinkle-bright);
+  --border-soft: var(--color-periwinkle);
+  --border-help: var(--color-pink);
+
+  /* ---------- Fonts ---------- */
+  --font-heading: "Plus Jakarta Sans", "Nunito Sans", Verdana, sans-serif;
+  --font-body: "Nunito Sans", Verdana, sans-serif;
+  --font-hand: "Shantell Sans", Verdana, sans-serif; /* logo wordmark, sticky notes */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --tracking-heading: -0.03em;
+  --tracking-hero: -0.045em;
+  --tracking-label: 0.2em;      /* small uppercase labels like "START LEARNING" */
+
+  /* ---------- Type sizes (fluid: phone to desktop) ---------- */
+  --text-xs: 0.8125rem;                          /* 13px tags */
+  --text-sm: 0.875rem;                           /* 14px captions, labels */
+  --text-base: 1.0625rem;                        /* 17px body */
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);   /* 18-21px intro text */
+  --text-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* 20-24px card titles */
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);       /* 24-36px */
+  --text-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);       /* 32-52px section titles */
+  --text-h1: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);    /* 44-84px hero */
+
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.6;
+
+  /* ---------- Spacing (4px steps) ---------- */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+  --space-section: clamp(4rem, 3rem + 4vw, 6.25rem); /* 64-100px between sections */
+
+  /* ---------- Layout ---------- */
+  --container-max: 1200px;
+  --container-narrow: 760px;   /* centered text blocks */
+  --container-pad: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --inset-panel: 1rem;         /* gap around the navy band and footer */
+
+  /* ---------- Corners ---------- */
+  --radius-sm: 0.75rem;   /* 12 small chips */
+  --radius-md: 1.125rem;  /* 18 icon squares */
+  --radius-lg: 1.5rem;    /* 24 help cards, app icons */
+  --radius-xl: 1.75rem;   /* 28 guide tiles */
+  --radius-2xl: 2.5rem;   /* 40 navy band, footer */
+  --radius-pill: 999px;   /* buttons, tags, nav */
+  --radius-paper: 6px;    /* scrapbook notes and photos */
+
+  /* ---------- Border weights ---------- */
+  --border-width-hairline: 1px;   /* dividers between list rows */
+  --border-width-regular: 2px;    /* outlined buttons, inputs, dashed cards */
+  --border-width-bold: 3px;       /* selected or active states */
+
+  /* ---------- Ready-made borders ---------- */
+  --border-divider: var(--border-width-hairline) solid rgba(43, 47, 87, 0.12);
+  --border-divider-on-dark: var(--border-width-hairline) solid rgba(255, 255, 255, 0.2); /* rule lines in the navy band */
+  --border-card: var(--border-width-hairline) solid var(--color-lavender);
+  --border-input: var(--border-width-regular) solid var(--color-periwinkle);
+  --border-input-focus: var(--border-width-regular) solid var(--color-navy);
+  --border-button-outline: var(--border-width-regular) solid var(--color-periwinkle); /* "Enter the garden" style */
+  --border-button-help: var(--border-width-regular) solid var(--color-pink);          /* "Get help now" outline */
+  --border-coming-soon: var(--border-width-regular) dashed #F0A9BE;                     /* "The garden is still growing" card */
+
+  /* ---------- Focus ring (keyboard users) ---------- */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --focus-outline: var(--focus-ring-width) solid var(--focus-ring);
+
+  /* ---------- Illustration and icon strokes ---------- */
+  --stroke-icon: 1.8px;      /* small UI icons */
+  --stroke-stem: 2.4px;      /* flower stems in illustrations */
+  --stroke-vein: 2px;        /* leaf veins */
+
+  /* ---------- Shadows (navy-tinted, soft) ---------- */
+  --shadow-sm: 0 4px 10px rgba(43, 47, 87, 0.08);
+  --shadow-md: 0 10px 26px rgba(43, 47, 87, 0.07);
+  --shadow-lg: 0 12px 30px rgba(43, 47, 87, 0.10);
+  --shadow-help-button: 0 12px 30px rgba(46, 53, 144, 0.35);
+
+  /* ---------- Scrapbook details ---------- */
+  --tape-periwinkle: rgba(197, 202, 245, 0.75);
+  --tape-pink: rgba(247, 201, 214, 0.8);
+  --tape-width: 74px;
+  --tape-height: 24px;
+  --tilt-left: rotate(-1.5deg);
+  --tilt-right: rotate(1.2deg);
+  --tilt-sticker: rotate(-6deg);
+
+  /* ---------- Buttons and touch targets ---------- */
+  --button-height: 3.5rem;      /* 56px */
+  --button-pad-x: 1.75rem;
+  --touch-min: 44px;
+
+  /* ---------- Motion ---------- */
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+
+  /* ---------- Layers ---------- */
+  --z-nav: 10;
+  --z-help-button: 50;          /* floating "Get help now" stays on top */
+}
+
+/* Keep motion gentle for anyone who asks for less */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --tilt-left: none;
+    --tilt-right: none;
+    --tilt-sticker: none;
+  }
+}

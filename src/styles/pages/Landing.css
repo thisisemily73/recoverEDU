@@ -1,0 +1,16 @@
+/* ===== Hero ===== */
+.hero { text-align: center; }
+.hero__intro {
+  font-size: var(--text-lg);
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-8);
+}
+
+/* ===== Help ===== */
+.help h2 { text-align: center; }
+.help__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+}
+.help .card { border: 2px solid var(--border-help); }
