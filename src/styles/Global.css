@@ -6,9 +6,7 @@ body {
   background: var(--bg-page);
   color: var(--text-body);
   font-family: var(--font-body);
-  font-size: var(--text-base);
   line-height: var(--leading-body);
-  -webkit-font-smoothing: antialiased;
 }
 
 #root {
@@ -22,13 +20,13 @@ main { flex: 1; }
 img { max-width: 100%; display: block; }
 
 /* ===== Type ===== */
-h1, h2, h3, h4 {
+h1, h2, h3 {
   font-family: var(--font-heading);
-  font-weight: var(--weight-heavy);
-  color: var(--text-heading);
-  line-height: var(--leading-heading);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-heading);
-  margin: 0 0 var(--space-4);
+  line-height: var(--leading-heading);
+  color: var(--text-heading);
+  margin: 0;
 }
 h1 { font-size: var(--text-h1); line-height: var(--leading-tight); letter-spacing: var(--tracking-hero); }
 h2 { font-size: var(--text-h2); }
@@ -40,8 +38,8 @@ p { margin: 0 0 var(--space-4); }
 a { color: var(--link); }
 
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-ring-offset);
 }
 
 strong {
@@ -98,78 +96,106 @@ section { padding: var(--space-section) 0; }
   box-shadow: var(--shadow-md);
 }
 
-/* ===== Navbar ===== */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-nav);
-  background: transparent;
-  padding: var(--space-4) 0;
-}
-/* blur layer behind the navbar, fades out at the bottom so there's no hard line */
-.navbar::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -24px 0;
-  z-index: -1;
-  pointer-events: none;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px); /* Safari */
-  mask-image: linear-gradient(to bottom, black 50%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent);
-}
-.navbar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-.navbar__logo {
-  font-family: var(--font-hand);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-h4);
-  color: var(--text-heading);
-  text-decoration: none;
+/* ===== Floating "Get help now" button ===== */
+.help-fab {
+  position: fixed;
+  right: var(--space-4);
+  /* env() keeps it above the home bar on newer iPhones */
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-help-button);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-}
-.navbar__logo-img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-}
-.navbar__links {
-  display: flex;
-  gap: var(--space-2);
-  background: var(--bg-card);
-  padding: var(--space-1);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-sm);
-}
-.navbar__links a {
-  display: inline-flex;
-  align-items: center;
   min-height: var(--touch-min);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  color: var(--text-body);
-}
-.navbar__links a.active {
-  background: var(--color-navy);
+  background: var(--bg-band);
   color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  box-shadow: var(--shadow-help-button);
+  transition: transform var(--duration-fast) var(--ease-soft);
+}
+.help-fab:hover { transform: translateY(-2px); }
+.help-fab__icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: var(--color-pink); /* there's no role variable for icons, so this uses the brand pink */
 }
 
 /* ===== Footer ===== */
 .footer {
   margin: var(--inset-panel);
+  /* extra space under the footer so the floating help button never covers its text */
+  margin-bottom: calc(var(--inset-panel) + var(--touch-min) + var(--space-8));
   padding: var(--space-12) 0;
   background: var(--bg-footer);
   border-radius: var(--radius-2xl);
 }
+/* The usual focus color is too faint on periwinkle (2.7:1),
+   so footer links use navy for their focus ring (6.5:1). */
+.footer :focus-visible { outline-color: var(--link); }
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap; /* side by side on wide screens, stacked on phones */
+  gap: var(--space-8);
+}
+.footer__brand { flex: 1 1 260px; }
+.footer__help { flex: 2 1 320px; }
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-family: var(--font-hand);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-h4);
+  color: var(--text-heading);
+}
+.footer__logo-img {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  object-fit: contain;
+}
+.footer__note { max-width: var(--container-narrow); }
+.footer__title {
+  font-size: var(--text-h4);
+}
+.footer__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4) var(--space-8);
+}
+.footer__lines li {
+  display: flex;
+  flex-direction: column;
+}
+.footer__name { font-weight: var(--weight-semibold); }
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+/* phone numbers: big enough to tap */
+.footer__lines a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--touch-min);
+  font-weight: var(--weight-bold);
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+.footer__hours {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
 .footer__small {
+  flex-basis: 100%; /* full width, under both columns */
   font-size: var(--text-sm);
   color: var(--text-muted);
   margin: 0;

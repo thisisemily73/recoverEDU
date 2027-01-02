@@ -7,6 +7,8 @@
 }
 
 /* ===== Help ===== */
+/* when a link jumps here, stop a little lower so the sticky header doesn't cover the title */
+.help { scroll-margin-top: var(--space-12); }
 .help h2 { text-align: center; }
 .help__grid {
   display: grid;
@@ -14,3 +16,76 @@
   gap: var(--space-6);
 }
 .help .card { border: 2px solid var(--border-help); }
+
+/* ===== Learn (navy band) ===== */
+.learn {
+  margin: 0 var(--inset-panel);
+  background: var(--bg-band);
+  border-radius: var(--radius-2xl);
+  color: var(--text-on-dark);
+  text-align: center;
+}
+.learn h2,
+.learn h4 { color: var(--text-on-dark); }
+.learn .label { color: var(--text-accent-on-dark); }
+.learn__intro {
+  font-size: var(--text-lg);
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-10);
+}
+.learn__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+  text-align: left;
+}
+.learn__item {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+.learn__button {
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+
+/* The highlighted word in the headline ("heal").
+   <strong> normally makes text bolder (900), but only 800 is loaded,
+   so it keeps the headline's own weight and just changes color. */
+.hero h1 strong {
+  font-weight: inherit;
+  color: var(--text-accent);
+}
+
+/* Phone numbers in the help cards: big enough to tap (44px tall) */
+.help__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-weight: var(--weight-bold);
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.help__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+.help__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.help__lines li {
+  display: flex;
+  flex-direction: column;
+}
+.help__name { font-weight: var(--weight-semibold); }
+.help__hours {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

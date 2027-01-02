@@ -5,11 +5,12 @@
    Load fonts in your HTML <head>:
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&family=Shantell+Sans:wght@700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Caveat+Brush&family=Nunito+Sans:wght@400;600;700;800&family=Shantell+Sans:wght@700&display=swap" rel="stylesheet">
    ========================================================== */
 
 :root {
   /* ---------- Brand colors ---------- */
+  --color-ink: #181B3A;         /* deep midnight: header, hero, help band, footer */
   --color-navy: #2E3590;        /* headlines, main buttons, logo plant */
   --color-midnight: #2B2F57;    /* body text */
   --color-periwinkle: #C5CAF5;  /* logo circle, soft panels, footer */
@@ -19,7 +20,8 @@
   --color-gold: #F2B84B;        /* sun icon only */
 
   /* ---------- Soft tints (card and tile backgrounds) ---------- */
-  --color-cream: #FBF6EC;       /* page background */
+  --color-cream: #FBF6EC;       /* page background, "paper" */
+  --color-paper-dark: #F3ECDD;  /* second paper tone for alternating sections */
   --color-white: #FFFFFF;       /* cards */
   --color-petal: #FBDDE5;       /* pink tint */
   --color-blush: #F7C9D6;       /* light pink, also accent text on navy */
@@ -27,35 +29,42 @@
   --color-mist: #D6DAFB;        /* between lavender and periwinkle */
   --color-hill: #AEB4F0;        /* illustration hills, stems on navy */
   --color-muted: #4B4F6B;       /* captions, bylines, content notes */
+  --color-struck: #5E6285;      /* crossed-out words */
+  --color-on-ink-soft: #D6DAFB; /* body text on ink backgrounds */
 
   /* ---------- Roles (use these in components) ---------- */
   --bg-page: var(--color-cream);
   --bg-card: var(--color-white);
-  --bg-band: var(--color-navy);
-  --bg-footer: var(--color-periwinkle);
-  --text-heading: var(--color-navy);
+  --bg-band: var(--color-ink);
+  --bg-dark: var(--color-ink);
+  --bg-footer: var(--color-ink);
+  --bg-section-alt: var(--color-paper-dark);
+  --text-heading: var(--color-ink);
   --text-body: var(--color-midnight);
   --text-muted: var(--color-muted);
   --text-accent: var(--color-rose);
   --text-on-dark: var(--color-white);
   --text-accent-on-dark: var(--color-blush);
+  --text-body-on-dark: var(--color-on-ink-soft);
   --link: var(--color-navy);
   --focus-ring: var(--color-periwinkle-bright);
   --border-soft: var(--color-periwinkle);
   --border-help: var(--color-pink);
 
   /* ---------- Fonts ---------- */
-  --font-heading: "Plus Jakarta Sans", "Nunito Sans", Verdana, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;          /* weight 900; italic 600/900 for emphasis */
   --font-body: "Nunito Sans", Verdana, sans-serif;
-  --font-hand: "Shantell Sans", Verdana, sans-serif; /* logo wordmark, sticky notes */
+  --font-brush: "Caveat Brush", "Shantell Sans", cursive; /* handwritten accents, signature */
+  --font-hand: "Shantell Sans", Verdana, sans-serif;   /* logo wordmark only */
 
   --weight-regular: 400;
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-heavy: 800;
+  --weight-display: 900;
 
-  --tracking-heading: -0.03em;
-  --tracking-hero: -0.045em;
+  --tracking-heading: -0.02em;
+  --tracking-hero: -0.02em;
   --tracking-label: 0.2em;      /* small uppercase labels like "START LEARNING" */
 
   /* ---------- Type sizes (fluid: phone to desktop) ---------- */
@@ -64,11 +73,12 @@
   --text-base: 1.0625rem;                        /* 17px body */
   --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);   /* 18-21px intro text */
   --text-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* 20-24px card titles */
-  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);       /* 24-36px */
-  --text-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);       /* 32-52px section titles */
-  --text-h1: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);    /* 44-84px hero */
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);      /* 24-34px */
+  --text-h2: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);    /* 36-60px section titles */
+  --text-h1: clamp(3rem, 1.6rem + 5vw, 5.75rem);         /* 48-92px hero */
+  --text-brush: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);   /* 28-36px brush accents */
 
-  --leading-tight: 1.05;
+  --leading-tight: 0.98;
   --leading-heading: 1.15;
   --leading-body: 1.6;
 
@@ -131,11 +141,14 @@
   --shadow-lg: 0 12px 30px rgba(43, 47, 87, 0.10);
   --shadow-help-button: 0 12px 30px rgba(46, 53, 144, 0.35);
 
-  /* ---------- Scrapbook details ---------- */
-  --tape-periwinkle: rgba(197, 202, 245, 0.75);
-  --tape-pink: rgba(247, 201, 214, 0.8);
-  --tape-width: 74px;
-  --tape-height: 24px;
+  /* ---------- Art-journal details ---------- */
+  --tape-periwinkle: rgba(197, 202, 245, 0.8);
+  --tape-pink: rgba(219, 122, 151, 0.55);
+  --tape-width: 110px;
+  --tape-height: 28px;
+  --shadow-paper: 0 18px 40px rgba(24, 27, 58, 0.10);  /* paper cards on cream */
+  --shadow-paper-dark: 0 14px 30px rgba(0, 0, 0, 0.28); /* paper scraps on ink */
+  --torn-edge-height: 44px;
   --tilt-left: rotate(-1.5deg);
   --tilt-right: rotate(1.2deg);
   --tilt-sticker: rotate(-6deg);

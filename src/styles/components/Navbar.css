@@ -1,0 +1,65 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: var(--bg-dark);
+}
+
+.navbar__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px var(--container-pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.navbar__wordmark {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--color-white);
+}
+
+.navbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navbar__links a {
+  font-weight: var(--weight-bold);
+  font-size: 16px;
+  color: var(--color-lavender);
+  text-decoration: none;
+}
+
+.navbar__links a:hover {
+  color: var(--color-white);
+}
+
+.navbar__links .navbar__help {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-pink);
+  color: var(--color-ink);
+  font-weight: var(--weight-heavy);
+}
+
+.navbar a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-ring-offset);
+}

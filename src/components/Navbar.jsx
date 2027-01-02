@@ -1,23 +1,23 @@
 import { NavLink, Link } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 
-function Navbar() {
+export default function Navbar() {
   return (
     <header className="navbar">
-      <div className="container navbar__inner">
-        <Link to="/" className="navbar__logo">
-          {/* Put your logo file in src/assets and change the path below */}
-          <img src={logo} alt="" className="navbar__logo-img" />
-          <span>recoverEDU</span>
+      <div className="navbar__inner">
+        <Link to="/" className="navbar__brand" aria-label="recoverEDU home">
+          <img src={logo} alt="" width="46" height="46" />
+          <span className="navbar__wordmark">recoverEDU</span>
         </Link>
-        <nav className="navbar__links">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/guides">Guides</NavLink>
-          <NavLink to="/garden">Garden</NavLink>
+
+        <nav aria-label="Main" className="navbar__links">
+          <Link to="/learn">Learn</Link>
+          <a href="#">Stories</a>
+          <a href="#help">Get help</a>
+          <a href="#">About</a>
+          <a href="#help" className="navbar__help">Get help now</a>
         </nav>
       </div>
     </header>
-  )
+  );
 }
-
-export default Navbar
